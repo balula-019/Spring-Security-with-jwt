@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/securitydb  # DB name
+    username: postgres                            # DB username
+    password: Yusuph05!                     # DB password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect   # add this line
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
