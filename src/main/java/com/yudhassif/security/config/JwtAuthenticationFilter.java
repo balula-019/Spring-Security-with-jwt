@@ -1,5 +1,6 @@
 package com.yudhassif.security.config;
 
+import com.yudhassif.security.token.TokenRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,6 +22,7 @@ import java.io.IOException;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
+    private final TokenRepository tokenRepository;
 
     @Override
     protected void doFilterInternal(
@@ -47,7 +49,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             UserDetails userDetails = this.userDetailsService.loadUserByUsername(userEmail);
             // so we need to create object of the type bean in application configure in order to eliminate that error
             //after that we need to check if the jwt token is valid if its valid we need to go to the security
-            if (jwtService.isTokenValid(jwt, userDetails)) {
+          var isTokenValid = tokenRepository.findByToken(jwt)
+                  //here it check the token in the database there if true go to map function to be converted to boolean if its not true that is not expired and revok it willl set to default value false
+                  .map(t-> !t.isExpired() && !t.isRevoked())
+                  .orElse(false);
+          // the code above before before implementing that user can use the token after signup and secure the endpoint but after that code that problem is eliminated
+            if (jwtService.isTokenValid(jwt, userDetails) && isTokenValid) {
                 //if its valid should be allowed and to be known as authenticated user through the object bellow
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken
                         (userDetails, // it inlude user authentication object like username , email ,password

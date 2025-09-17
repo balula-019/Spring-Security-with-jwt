@@ -16,7 +16,7 @@ public class RegisterRequest {
     @Pattern(regexp = "^[A-Za-z]+$", message = "First name must contain only letters")
     private String firstname;
     @NotNull(message = "lastname should not be empty")
-    @Size(min = 2,max = 20, message = "Password must be at least 6 characters long")
+    @Size(min = 2,max = 20, message = "lastname must be at least 2 characters")
     @Pattern(regexp = "^[A-Za-z]+$", message = "lastname must contain only letters")
     private String lastname;
     @NotNull(message = "email is required")

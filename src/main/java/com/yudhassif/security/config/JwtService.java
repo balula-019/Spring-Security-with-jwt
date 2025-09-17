@@ -17,8 +17,7 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY =
-            "qBDq7g1sjJYSGyrlAKTW3eWido5l9i+5cGNnZ3nPIRe2WoBgO6cH24Skp4v7DkxCGFmqJ2D9FDVI2jdx3Il/tod5DtmcuNemehKY7NFXclQrbAEaf5CPg+JJVxSJyCgrVXS7aY3akPv0iQ5Z0vx8i6hEc6dCJn5V+3omJ7MNe0KdFJe84KezZUQ3cJe+Ele+XpI8Q0F2y3YSqJGE+orOnTLpI7ocXBvDh+BE0CAqA9qSS3uocX/MQGR+dGooc/tjeusn96jylaGwLh9balzZ4rF4RCelvP3zRJSDeCTMaCcv+z8pDP3FrADncwlQ1FOpRv4RY11z4+U428O09IvZvHSM8ptz51ImLtk58Y6DAcQ=";
+    private static final String SECRET_KEY = "qBDq7g1sjJYSGyrlAKTW3eWido5l9i+5cGNnZ3nPIRe2WoBgO6cH24Skp4v7DkxCGFmqJ2D9FDVI2jdx3Il/tod5DtmcuNemehKY7NFXclQrbAEaf5CPg+JJVxSJyCgrVXS7aY3akPv0iQ5Z0vx8i6hEc6dCJn5V+3omJ7MNe0KdFJe84KezZUQ3cJe+Ele+XpI8Q0F2y3YSqJGE+orOnTLpI7ocXBvDh+BE0CAqA9qSS3uocX/MQGR+dGooc/tjeusn96jylaGwLh9balzZ4rF4RCelvP3zRJSDeCTMaCcv+z8pDP3FrADncwlQ1FOpRv4RY11z4+U428O09IvZvHSM8ptz51ImLtk58Y6DAcQ=";
 
     // ✅ Extract username (subject)
     public String extractUsername(String token) {
@@ -75,10 +74,12 @@ public class JwtService {
     }
 
     private boolean isTokenExpired(String token) {
+
         return extractExpiration(token).before(new Date());
     }
 
     private Date extractExpiration(String token) {
+
         return extractClaim(token, Claims::getExpiration);
     }
 }
